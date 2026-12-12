@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>每日瀏覽人數紀錄</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+        canvas {
+            margin-top: 20px;
+        }
+        .date-picker {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>每日瀏覽人數紀錄</h1>
+        <div class="date-picker">
+            <label for="startDate">開始日期:</label>
+            <input type="date" id="startDate">
+            <label for="endDate">結束日期:</label>
+            <input type="date" id="endDate">
+            <button onclick="updateChart()">更新圖表</button>
+        </div>
+        <canvas id="loginChart"></canvas>
+    </div>
+
+    <script>
+        let chart;
+
+        async function fetchData() {
+            const response = await fetch('visitors.txt');
+            const data = await response.text();
+            return data.split('\n').filter(line => line.trim() !== '');
+        }
+
+        function processData(lines, startDate, endDate) {
+            const dailyLogins = {};
+            const uniqueIPs = new Set();
+
+            lines.forEach(line => {
+                const [date, time, ip, action] = line.split(' ');
+                const day = date.split(' ')[0];
+
+                if (action === 'in' && (!startDate || !endDate || (day >= startDate && day <= endDate))) {
+                    uniqueIPs.add(ip);
+                    if (!dailyLogins[day]) {
+                        dailyLogins[day] = new Set();
+                    }
+                    dailyLogins[day].add(ip);
+                }
+            });
+
+            const labels = generateDateRange(startDate, endDate);
+            const data = labels.map(label => dailyLogins[label] ? dailyLogins[label].size : 0);
+
+            return { labels, data };
+        }
+
+        function generateDateRange(startDate, endDate) {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            const dateArray = [];
+
+            while (start <= end) {
+                dateArray.push(start.toISOString().split('T')[0]);
+                start.setDate(start.getDate() + 1);
+            }
+
+            return dateArray;
+        }
+
+        async function renderChart(startDate, endDate) {
+            const lines = await fetchData();
+            const { labels, data } = processData(lines, startDate, endDate);
+
+            const today = new Date().toISOString().split('T')[0];
+            const pointBackgroundColors = labels.map(label => label === today ? 'red' : 'rgba(75, 192, 192, 1)');
+
+            const ctx = document.getElementById('loginChart').getContext('2d');
+            if (chart) {
+                chart.destroy();
+            }
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '每日登入人數',
+                        data: data,
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderWidth: 1,
+                        pointBackgroundColor: pointBackgroundColors
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '日期'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: '登入人數'
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            renderChart(startDate, endDate);
+        }
+
+        function getDefaultDateRange() {
+            const today = new Date();
+            const oneWeekAgo = new Date(today);
+            oneWeekAgo.setDate(today.getDate() - 7);
+            const oneWeekLater = new Date(today);
+            oneWeekLater.setDate(today.getDate() + 7);
+
+            const formatDate = date => date.toISOString().split('T')[0];
+
+            return {
+                startDate: formatDate(oneWeekAgo),
+                endDate: formatDate(oneWeekLater)
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const { startDate, endDate } = getDefaultDateRange();
+            document.getElementById('startDate').value = startDate;
+            document.getElementById('endDate').value = endDate;
+            renderChart(startDate, endDate);
+        });
+    </script>
+</body>
+</html>
