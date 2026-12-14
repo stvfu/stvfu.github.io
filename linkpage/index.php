@@ -13,6 +13,7 @@
             padding: 0;
         }
         .container {
+            position: relative;
             background-color: #3a3a3a;
             padding: 20px;
             border-radius: 15px;
@@ -130,6 +131,31 @@
             border-radius: 8px;
             animation: gradient 1s ease infinite;
         }
+        .rainbow-link.hero {
+            padding: 20px 12px;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .toggle-anim {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: 1px solid #666;
+            color: #aaa;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .toggle-anim:hover {
+            color: #fff;
+            border-color: #999;
+        }
+        .no-anim .rainbow-link {
+            animation: none;
+            background: #696969;
+        }
         @keyframes gradient {
             0% {
                 background-position: 0% 50%;
@@ -171,10 +197,17 @@
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.send('exit_time=' + new Date().toISOString());
         });
+        function toggleAnim() {
+            var c = document.querySelector('.container');
+            var btn = document.querySelector('.toggle-anim');
+            c.classList.toggle('no-anim');
+            btn.textContent = c.classList.contains('no-anim') ? '開啟動畫' : '關閉動畫';
+        }
     </script>
 </head>
 <body>
     <div class="container">
+        <button class="toggle-anim" onclick="toggleAnim()">關閉動畫</button>
         <div class="profile-header">
             <img src="../images/profile/ignore_normal.png" alt="Profile Image" class="profile-img">
             <div class="profile-info">
@@ -183,9 +216,6 @@
             </div>
         </div>
         <div class="links">
-            <div class="section-label">想看作品</div>
-            <a href="click.php?link=comic" class="rainbow-link">⭐ 忽田各的漫畫網 ⭐</a>
-
             <div class="section-label">想看這人平時都在幹嘛</div>
             <div class="links-row">
                 <a href="click.php?link=twitter"><span class="link-icon icon-x"></span>X<small>畫圖講幹話</small></a>
@@ -200,6 +230,9 @@
                 <a href="click.php?link=plurk"><span class="link-icon icon-plurk"></span>Plurk<small>個人噗浪</small></a>
             </div>
 
+            <div class="section-label">想看作品</div>
+            <a href="click.php?link=comic" class="rainbow-link hero">⭐ 忽田各的漫畫網 ⭐</a>
+
             <div class="section-label">想支持或斗內</div>
             <a href="click.php?link=myship" class="rainbow-link">👉 同人誌通販賣場 👈</a>
             <a href="click.php?link=cxc"><span class="link-icon icon-book"></span>漫畫作品在線觀看</a>
@@ -207,7 +240,7 @@
             <div class="section-label">其他</div>
             <a href="click.php?link=live2d"><span class="link-icon icon-cube"></span>歷年Live2D建模列表</a>
         </div>
-        <br>這網頁我找chatgpt寫ㄉ<br>
+        <br>這網頁我跟chatgpt和claude一起寫ㄉXD<br>
         <?php
         // 訪問計數器
         $counter_file = 'counter.txt';
