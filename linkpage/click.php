@@ -1,6 +1,8 @@
 <?php
 $links = [
     'comic' => 'https://stvfu.com/comic',
+    'instagram' => 'https://www.instagram.com/stvfu.fu/',
+    'plurk' => 'https://www.plurk.com/stvfu',
     'live2d' => 'http://stvfu.com/page/live2D/live2D_project_list.html',
     'project2025' => 'http://stvfu.com/page/project/project_2025/index.php',
     'youtube' => 'https://www.youtube.com/@stvfu_fu',
