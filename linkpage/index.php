@@ -135,8 +135,28 @@
             padding: 20px 12px;
             font-size: 2em;
             font-weight: bold;
+            background: linear-gradient(135deg, #ff0000, #ff6600, #ffff00, #00ff00, #ff0000);
+            background-size: 600% 600%;
+            animation: gradient 1.5s ease infinite, heroGlow 0.5s ease-in-out infinite alternate;
+            border: 3px dashed #ffff00;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #ff0,
+                0 0 20px #ff0,
+                2px 2px 0 #f00,
+                -2px -2px 0 #00f;
+            letter-spacing: 4px;
+            box-shadow:
+                0 0 10px #ff0,
+                0 0 20px #f0f,
+                inset 0 0 10px rgba(255,255,0,0.3);
+            font-family: "PMingLiU", "新細明體", "MingLiU", serif;
         }
-        .toggle-anim {
+        @keyframes heroGlow {
+            0% { box-shadow: 0 0 10px #ff0, 0 0 20px #f0f, inset 0 0 10px rgba(255,255,0,0.3); }
+            100% { box-shadow: 0 0 20px #f0f, 0 0 40px #ff0, inset 0 0 20px rgba(255,0,255,0.3); }
+        }
+        .toggle-level {
             position: absolute;
             top: 10px;
             right: 10px;
@@ -148,13 +168,29 @@
             border-radius: 4px;
             cursor: pointer;
         }
-        .toggle-anim:hover {
+        .toggle-level:hover {
             color: #fff;
             border-color: #999;
         }
-        .no-anim .rainbow-link {
+        .level-0 .rainbow-link.hero {
             animation: none;
             background: #696969;
+            border: none;
+            text-shadow: none;
+            box-shadow: none;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: normal;
+        }
+        .level-0 .rainbow-link {
+            animation: none;
+            background: #696969;
+        }
+        .level-2 .rainbow-link.hero {
+            border: none;
+            text-shadow: none;
+            box-shadow: none;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: normal;
         }
         @keyframes gradient {
             0% {
@@ -197,17 +233,30 @@
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.send('exit_time=' + new Date().toISOString());
         });
-        function toggleAnim() {
+        var levels = [0, 2, 3];
+        var levelNames = {0: '正常人模式', 2: '有點浮誇', 3: '長輩圖模式'};
+        var currentLevel = 2;
+        function toggleLevel() {
+            currentLevel = (currentLevel + 1) % levels.length;
+            var lv = levels[currentLevel];
             var c = document.querySelector('.container');
-            var btn = document.querySelector('.toggle-anim');
-            c.classList.toggle('no-anim');
-            btn.textContent = c.classList.contains('no-anim') ? '開啟動畫' : '關閉動畫';
+            var btn = document.querySelector('.toggle-level');
+            var hero = document.querySelector('.rainbow-link.hero');
+            c.classList.remove('level-0', 'level-2', 'level-3');
+            c.classList.add('level-' + lv);
+            btn.textContent = '浮誇等級 Lv.' + lv;
+            var texts = {
+                0: '忽田各的漫畫網',
+                2: '⭐ 忽田各的漫畫網 ⭐',
+                3: '🌺 看漫畫保平安 闔家喜樂 🌺'
+            };
+            hero.textContent = texts[lv];
         }
     </script>
 </head>
 <body>
     <div class="container">
-        <button class="toggle-anim" onclick="toggleAnim()">關閉動畫</button>
+        <button class="toggle-level" onclick="toggleLevel()">浮誇等級 Lv.3</button>
         <div class="profile-header">
             <img src="../images/profile/ignore_normal.png" alt="Profile Image" class="profile-img">
             <div class="profile-info">
@@ -231,7 +280,7 @@
             </div>
 
             <div class="section-label">想看作品</div>
-            <a href="click.php?link=comic" class="rainbow-link hero">⭐ 忽田各的漫畫網 ⭐</a>
+            <a href="click.php?link=comic" class="rainbow-link hero">🌺 看漫畫保平安 闔家喜樂 🌺</a>
 
             <div class="section-label">想支持或斗內</div>
             <a href="click.php?link=myship" class="rainbow-link">👉 同人誌通販賣場 👈</a>
