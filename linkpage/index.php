@@ -132,8 +132,8 @@
             animation: gradient 1s ease infinite;
         }
         .rainbow-link.hero {
-            padding: 20px 12px;
-            font-size: 2em;
+            padding: 14px 12px;
+            font-size: 1.6em;
             font-weight: bold;
             background: linear-gradient(135deg, #ff0000, #ff6600, #ffff00, #00ff00, #ff0000);
             background-size: 600% 600%;
@@ -155,6 +155,109 @@
         @keyframes heroGlow {
             0% { box-shadow: 0 0 10px #ff0, 0 0 20px #f0f, inset 0 0 10px rgba(255,255,0,0.3); }
             100% { box-shadow: 0 0 20px #f0f, 0 0 40px #ff0, inset 0 0 20px rgba(255,0,255,0.3); }
+        }
+        .level-4 .rainbow-link.hero {
+            animation: gradient 1s ease infinite, heroGlow 0.3s ease-in-out infinite alternate, heroShake 0.4s ease-in-out infinite;
+        }
+        @keyframes heroShake {
+            0% { transform: rotate(-2deg) scale(1); }
+            25% { transform: rotate(2deg) scale(1.05); }
+            50% { transform: rotate(-1deg) scale(0.97); }
+            75% { transform: rotate(1.5deg) scale(1.03); }
+            100% { transform: rotate(-2deg) scale(1); }
+        }
+        .level-5 .rainbow-link.hero {
+            animation: gradient 0.5s ease infinite, heroGlow 0.2s ease-in-out infinite alternate, heroSpin 2s linear infinite;
+        }
+        .level-5 .rainbow-link {
+            animation: gradient 0.8s ease infinite, btnShake 0.3s ease-in-out infinite;
+        }
+        .level-5 {
+            animation: bgFlash 0.8s ease infinite;
+        }
+        .level-5 .links-row a,
+        .level-5 .links a {
+            animation: btnShake 0.5s ease-in-out infinite;
+        }
+        .level-5 .profile-img {
+            animation: heroSpin 3s linear infinite;
+        }
+        @keyframes heroSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        @keyframes bgFlash {
+            0% { background-color: #3a3a3a; }
+            25% { background-color: #4a2040; }
+            50% { background-color: #204a30; }
+            75% { background-color: #20304a; }
+            100% { background-color: #3a3a3a; }
+        }
+        @keyframes btnShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px) rotate(-1deg); }
+            75% { transform: translateX(3px) rotate(1deg); }
+        }
+        .level-6 {
+            font-family: "Comic Sans MS", "comic sans", cursive !important;
+        }
+        .level-6 * {
+            font-family: inherit !important;
+        }
+        .level-6 .rainbow-link.hero {
+            animation: gradient 0.3s ease infinite, heroSpin 1s linear infinite;
+            font-size: 1.8em;
+        }
+        .level-6 .rainbow-link {
+            animation: gradient 0.4s ease infinite, btnBounce 0.6s ease-in-out infinite;
+        }
+        .level-6 .links-row a,
+        .level-6 .links a {
+            animation: btnBounce 0.4s ease-in-out infinite alternate;
+        }
+        .level-6 .links-row a:nth-child(2),
+        .level-6 .links a:nth-child(odd) {
+            animation-delay: 0.15s;
+        }
+        .level-6 .profile-header .avatar-bounce {
+            position: fixed;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .level-6 .profile-img {
+            animation: heroSpin 0.25s linear infinite;
+            border-color: #ff0 !important;
+        }
+        .level-6 .container {
+            animation: containerWobble 2s ease-in-out infinite;
+            border: 3px dashed #ff0;
+        }
+        @keyframes bgDisco {
+            0% { background-color: #ff0066; }
+            20% { background-color: #ffff00; }
+            40% { background-color: #00ff66; }
+            60% { background-color: #0066ff; }
+            80% { background-color: #ff00ff; }
+            100% { background-color: #ff0066; }
+        }
+        @keyframes btnBounce {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(-3deg); }
+        }
+        @keyframes rainbowText {
+            0% { color: #ff0000; }
+            33% { color: #00ff00; }
+            66% { color: #0000ff; }
+            100% { color: #ff0000; }
+        }
+        @keyframes containerWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
         }
         .toggle-level {
             position: absolute;
@@ -233,8 +336,8 @@
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.send('exit_time=' + new Date().toISOString());
         });
-        var levels = [0, 2, 3];
-        var levelNames = {0: '正常人模式', 2: '有點浮誇', 3: '長輩圖模式'};
+        var levels = [0, 2, 3, 4, 5, 6];
+        var levelNames = {0: '正常人模式', 2: '有點浮誇', 3: '長輩圖模式', 4: '癲峰狀態', 5: '走火入魔', 6: '網站壞掉了'};
         var currentLevel = 2;
         function toggleLevel() {
             currentLevel = (currentLevel + 1) % levels.length;
@@ -242,15 +345,83 @@
             var c = document.querySelector('.container');
             var btn = document.querySelector('.toggle-level');
             var hero = document.querySelector('.rainbow-link.hero');
-            c.classList.remove('level-0', 'level-2', 'level-3');
+            c.classList.remove('level-0', 'level-2', 'level-3', 'level-4', 'level-5', 'level-6');
             c.classList.add('level-' + lv);
             btn.textContent = '浮誇等級 Lv.' + lv;
             var texts = {
                 0: '忽田各的漫畫網',
                 2: '⭐ 忽田各的漫畫網 ⭐',
-                3: '🌺 看漫畫保平安 闔家喜樂 🌺'
+                3: '🌺 看漫畫保平安 闔家喜樂 🌺',
+                4: '🌺💥 看漫畫保平安 闔家喜樂 💥🌺',
+                5: '🌺💥🔥 看啦看啦看啦你看一下漫畫啦 🔥💥🌺',
+                6: '🌺💥🔥✨ 拜託看漫畫我跪了 ✨🔥💥🌺'
             };
             hero.textContent = texts[lv];
+            // Level 6: DVD bouncing avatar
+            var img = document.querySelector('.profile-img');
+            if (lv === 6) {
+                startBounce(img);
+            } else {
+                stopBounce(img);
+            }
+        }
+        var bounceRAF = null;
+        function startBounce(img) {
+            img.style.position = 'fixed';
+            img.style.zIndex = '999';
+            img.style.pointerEvents = 'none';
+            var imgRect = img.getBoundingClientRect();
+            var x = imgRect.left;
+            var y = imgRect.top;
+            var dx = 3;
+            var dy = 2.5;
+            var size = 80;
+            function hitTest(ax, ay) {
+                var btns = document.querySelectorAll('.links a, .links-row a');
+                for (var i = 0; i < btns.length; i++) {
+                    var r = btns[i].getBoundingClientRect();
+                    var overlap = ax < r.right && ax + size > r.left && ay < r.bottom && ay + size > r.top;
+                    if (overlap) {
+                        var cx = ax + size / 2;
+                        var cy = ay + size / 2;
+                        var bx = r.left + r.width / 2;
+                        var by = r.top + r.height / 2;
+                        var overlapX = (size / 2 + r.width / 2) - Math.abs(cx - bx);
+                        var overlapY = (size / 2 + r.height / 2) - Math.abs(cy - by);
+                        if (overlapX < overlapY) {
+                            dx = cx < bx ? -Math.abs(dx) : Math.abs(dx);
+                        } else {
+                            dy = cy < by ? -Math.abs(dy) : Math.abs(dy);
+                        }
+                        btns[i].style.transform = 'scale(0.9)';
+                        setTimeout(function(b) { b.style.transform = ''; }.bind(null, btns[i]), 150);
+                        return true;
+                    }
+                }
+                return false;
+            }
+            function frame() {
+                x += dx;
+                y += dy;
+                if (x <= 0) { x = 0; dx = Math.abs(dx); }
+                if (x + size >= window.innerWidth) { x = window.innerWidth - size; dx = -Math.abs(dx); }
+                if (y <= 0) { y = 0; dy = Math.abs(dy); }
+                if (y + size >= window.innerHeight) { y = window.innerHeight - size; dy = -Math.abs(dy); }
+                hitTest(x, y);
+                img.style.left = x + 'px';
+                img.style.top = y + 'px';
+                bounceRAF = requestAnimationFrame(frame);
+            }
+            bounceRAF = requestAnimationFrame(frame);
+        }
+        function stopBounce(img) {
+            if (bounceRAF) cancelAnimationFrame(bounceRAF);
+            bounceRAF = null;
+            img.style.position = '';
+            img.style.zIndex = '';
+            img.style.pointerEvents = '';
+            img.style.left = '';
+            img.style.top = '';
         }
     </script>
 </head>
